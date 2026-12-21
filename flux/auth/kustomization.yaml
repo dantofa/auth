@@ -1,7 +1,8 @@
 ---
 # Zitadel (identity provider) at auth.${base_domain}. Instantiated from the
 # platform's tenant-namespace template (quota, limit defaults, tenant isolation),
-# plus a CloudNativePG database, ESO-managed secrets, and the Zitadel HelmRelease.
+# plus a CloudNativePG database, ESO-managed secrets, the Zitadel HelmRelease, and
+# the ZitadelClient API other apps request OIDC clients with (client-api.yaml).
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: auth
@@ -15,3 +16,4 @@ resources:
   - repository.yaml
   - release.yaml
   - ingress.yaml
+  - client-api.yaml

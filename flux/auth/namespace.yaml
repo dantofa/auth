@@ -1,10 +1,13 @@
 ---
 # The dantofa.dev/tenant label opts the namespace into the platform's Kyverno
 # baseline (restricted PSS, required resources, no :latest) and the tenant
-# NetworkPolicy model.
+# NetworkPolicy model. dantofa.dev/terraform opts it into the platform's
+# tofu-controller: Terraform objects are admitted here, and the label generates the
+# tf-runner identity they run as (reaching this namespace's Secrets only).
 apiVersion: v1
 kind: Namespace
 metadata:
   name: auth
   labels:
     dantofa.dev/tenant: auth
+    dantofa.dev/terraform: enabled

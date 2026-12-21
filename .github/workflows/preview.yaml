@@ -20,7 +20,7 @@ jobs:
       contents: read
       deployments: write
     # Same platform commit as devbox.lock.
-    uses: dantofa/platform/.github/workflows/preview.yml@cb1aaf2f538bf662ddb2e7aa56cfbaf8c1a8f62d
+    uses: dantofa/platform/.github/workflows/preview.yml@39b0c0e1935423df4ff86f34b4b31e78caad9836
     with:
       cluster_prefix: auth-pr
       domain_suffix: ${{ vars.PREVIEW_DOMAIN }}
