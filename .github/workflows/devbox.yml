@@ -1,0 +1,57 @@
+---
+name: devbox
+# Smoke-test the devbox plugin against THIS commit (devbox/smoke-harness.sh): a
+# synthetic downstream project includes the platform plugin and this one, then we
+# assert the module and skill materialize next to the platform's, the profile's
+# component bundle carries this commit and passes `dctl component install --all
+# --dry-run`, the justfile gains the import, `just auth …` dispatches, and
+# auth-sync stays idempotent and touches only its own files. No cluster: the
+# preview workflow covers real behavior. Path-filtered (not a required check).
+on:
+  pull_request:
+    paths:
+      - devbox/**
+      - auth.just
+      - component.yaml.in
+      - flux/**
+      - flake.nix
+      - flake.lock
+      - .github/workflows/devbox.yml
+permissions: {}
+env:
+  FORCE_COLOR: ""
+  NO_COLOR: "1"
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+        with:
+          # Pinned like the platform's: v3.25.0 breaks cache-nix-action v7's store-db merge.
+          source-tag: v3.24.5
+
+      - name: Cache Nix store
+        uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'devbox/plugin.json') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          purge: true
+          purge-prefixes: nix-${{ runner.os }}-
+          purge-created: 0
+          purge-primary-key: never
+
+      - name: Smoke-test the devbox plugin (synthetic consumer)
+        run: |
+          set -euo pipefail
+          nix profile install nixpkgs#devbox
+          # git+file on the clean checkout: also asserts the packaged revision is HEAD.
+          bash devbox/smoke-harness.sh

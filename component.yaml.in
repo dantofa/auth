@@ -1,0 +1,46 @@
+# The dantofa component manifest for auth, installed with `dctl component install`
+# (see the dantofa-platform skill, "Components"). A template: the revision placeholder
+# below is filled in with the commit the flux/ tree comes from, by flake.nix for the
+# devbox plugin's bundle and by `just auth deploy` in this repo, so no checkout ever
+# carries a stale revision. Validate a rendered copy with
+# `dctl component install --dry-run <dir>`.
+#
+# The names here are the contract with leaf projects: the source and root `auth`
+# (what a leaf root dependsOn) and the settings' env variables.
+apiVersion: dantofa.dev/v1alpha1
+kind: Component
+metadata:
+  name: auth
+spec:
+  source:
+    url: https://github.com/dantofa/auth
+    revision: "@revision@"
+  requires:
+    # Components (#128): platform_version and cluster_type in cluster-vars.
+    platform: ">=2026.12.21"
+    # The ingress controller, the Bitwarden ClusterSecretStore, the CNPG
+    # backup-destination generator, the tofu-controller policies that admit
+    # Terraform objects in the auth namespace, and kro, which serves ZitadelClient.
+    layers: [ingress, eso-config, cnpg-backup-destination, tofu-controller-policies, kro]
+    components: []
+  # Names of the instance, the first org and the domain of the first admin's login
+  # name (the manifests default to dantofa, dantofa and dantofa.dev). They only take
+  # effect on a fresh install: Zitadel reads them once, when it creates the instance.
+  settings:
+    - name: auth_instance
+      env: AUTH_INSTANCE
+      pattern: '^[A-Za-z0-9][A-Za-z0-9 ._-]*$'
+    - name: auth_org
+      env: AUTH_ORG
+      pattern: '^[A-Za-z0-9][A-Za-z0-9 ._-]*$'
+    - name: auth_admin_domain
+      env: AUTH_ADMIN_DOMAIN
+      pattern: '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$'
+  roots:
+    - name: auth
+      path: ./flux/auth
+      interval: 10m
+      retryInterval: 1m
+      # Above the HelmRelease's 15m: a cold install waits on CNPG and the init jobs.
+      timeout: 20m
+      substitute: true

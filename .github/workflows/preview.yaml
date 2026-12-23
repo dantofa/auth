@@ -20,14 +20,16 @@ jobs:
       contents: read
       deployments: write
     # Same platform commit as devbox.lock.
-    uses: dantofa/platform/.github/workflows/preview.yml@39b0c0e1935423df4ff86f34b4b31e78caad9836
+    uses: dantofa/platform/.github/workflows/preview.yml@f776a63217f6d9429798a8b267261cdaf76c4d75
     with:
       cluster_prefix: auth-pr
       domain_suffix: ${{ vars.PREVIEW_DOMAIN }}
       bws_project_id: 8adeb984-2d51-4701-bd80-b3a3018260ea
       bws_organization_id: ae067a82-b49c-4ab3-80a8-af2401187fc1
-      deploy: just deploy-doks
-      verify: just verify
+      # The platform's install_components step finds no bundle in this repo's profile
+      # (it is the auth plugin's); deploy installs this checkout at $PR_HEAD_SHA.
+      deploy: just auth deploy
+      verify: just auth verify
       environment_url: "https://auth.{base_domain}"
     secrets:
       bws_access_token: ${{ secrets.BWS_ACCESS_TOKEN }}

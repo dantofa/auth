@@ -31,9 +31,9 @@ spec:
     kind: ZitadelClient
     scope: Namespaced
     spec:
-      redirectURIs: "[]string | required=true description=\"OIDC redirect URIs: https on base_domain or a subdomain of it\""
-      postLogoutRedirectURIs: "[]string | default=[] description=\"OIDC post-logout redirect URIs, same rule\""
-      roles: "map[string]string | default={} description=\"Project roles, role key => display name; asserted in tokens when set\""
+      redirectURIs: '[]string | required=true description="OIDC redirect URIs: https on base_domain or a subdomain of it"'
+      postLogoutRedirectURIs: '[]string | default=[] description="OIDC post-logout redirect URIs, same rule"'
+      roles: 'map[string]string | default={} description="Project roles, role key => display name; asserted in tokens when set"'
     status:
       issuer: ${"https://" + ingress.spec.rules[0].host}
       secretName: ${credentials.metadata.name}
@@ -142,7 +142,8 @@ metadata:
     rbac.kro.run/aggregate-to-controller: "true"
 rules:
   - apiGroups: [auth.dantofa.dev]
-    resources: [zitadelclients, zitadelclients/status, zitadelclients/finalizers]
+    resources:
+      [zitadelclients, zitadelclients/status, zitadelclients/finalizers]
     verbs: [get, list, watch, update, patch]
   - apiGroups: [infra.contrib.fluxcd.io]
     resources: [terraforms]

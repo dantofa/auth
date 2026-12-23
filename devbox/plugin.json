@@ -1,0 +1,13 @@
+{
+  "name": "dantofa-auth",
+  "description": "Zitadel and the ZitadelClient API on a dantofa platform cluster: `just auth ...` and the dantofa-auth agent skill. Use alongside the dantofa platform plugin.",
+  "packages": [
+    "github:dantofa/auth#default"
+  ],
+  "shell": {
+    "init_hook": [
+      "for p in '.just/' '.claude/skills/dantofa-auth/'; do command grep -qxF \"$p\" .gitignore 2>/dev/null || printf '%s\\n' \"$p\" >> .gitignore; done",
+      "bash \"$DEVBOX_PACKAGES_DIR/dantofa-auth/auth-sync.sh\""
+    ]
+  }
+}

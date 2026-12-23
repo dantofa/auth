@@ -6,44 +6,44 @@
       "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
     },
     "github:dantofa/platform#cluster-just": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#cluster-just"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#cluster-just"
     },
     "github:dantofa/platform#cluster-toolchain": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#cluster-toolchain"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#cluster-toolchain"
     },
     "github:dantofa/platform#default": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#default"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#default"
     },
     "github:dantofa/platform#ensure-devbox-update": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#ensure-devbox-update"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#ensure-devbox-update"
     },
     "github:dantofa/platform#ensure-justfile": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#ensure-justfile"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#ensure-justfile"
     },
     "github:dantofa/platform#ensure-preview": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#ensure-preview"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#ensure-preview"
     },
     "github:dantofa/platform#ensure-renovate": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#ensure-renovate"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#ensure-renovate"
     },
     "github:dantofa/platform#platform-sync": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#platform-sync"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#platform-sync"
     },
     "github:dantofa/platform#skills": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#skills"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#skills"
     },
     "github:dantofa/platform#trivyignore-base": {
-      "last_modified": "2026-12-20T18:50:34Z",
-      "resolved": "github:dantofa/platform/39b0c0e1935423df4ff86f34b4b31e78caad9836?lastModified=1797792634&narHash=sha256-9QamzyRHlo853VXY0kzkq1meP8A2DafNaKT%2FIaWwlZ8%3D#trivyignore-base"
+      "last_modified": "2026-12-21T22:59:47Z",
+      "resolved": "github:dantofa/platform/f776a63217f6d9429798a8b267261cdaf76c4d75?lastModified=1797893987&narHash=sha256-8aATUlFLD%2BYktJ2Z5IVWqECDvilZsik1PfV0DN28m4k%3D#trivyignore-base"
     }
   }
 }
